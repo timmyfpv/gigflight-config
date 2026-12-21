@@ -54,8 +54,10 @@
 #define GYRO_1_EXTI_PIN      PA10
 // MPU-6000 on B.Cu, footprint rotated 180 deg (pin 1 top-right seen from the top)
 #define GYRO_1_ALIGN         CW90_DEG_FLIP
-// GPIO9 is routed to MPU-6000 CLKIN; it is left as an input (internal pull-down)
-// so the gyro runs from its internal oscillator.
+// GPIO9 is routed to MPU-6000 CLKIN. The gyro runs from its internal clock, so the
+// unused input is driven low (PINIO outputs start low) rather than left on a weak
+// pull-down: the trace runs under the gyro.
+#define PINIO1_PIN           PA9
 
 #define GYRO_2_CS_PIN        NONE
 
@@ -97,6 +99,10 @@
 #define MOTOR2_PIN           PA1   // ESC2
 #define MOTOR3_PIN           PA16  // ESC3
 #define MOTOR4_PIN           PA12  // ESC4
+// Bidirectional DShot gives the RPM filter its motor speeds. motor_poles must match
+// the motors (default 14).
+#define DEFAULT_DSHOT_TELEMETRY         DSHOT_TELEMETRY_ON
+#define DEFAULT_MOTOR_DSHOT_SPEED       MOTOR_PROTOCOL_DSHOT300
 
 // UARTs -----------------------------------------------------------------
 // UART0 -- J1 solder pads (TX, RX, 5V, GND); GPIO2/3 use the UART0 AUX function
